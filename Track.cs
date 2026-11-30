@@ -1,0 +1,12 @@
+public class Track {
+    public string Artist;
+    public string Album;
+    public int Year;
+    public int TracksCount;
+    public Track(string artist, string album, int year, int tracksCount) {
+        Artist = artist;
+        Album = album;
+        Year = year;
+        TracksCount = tracksCount;
+    }
+}
