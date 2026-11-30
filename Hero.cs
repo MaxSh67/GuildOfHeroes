@@ -11,15 +11,15 @@ public class Hero
         Experience = 0;
     }
     public void TakeDamage(int damage) {
-    if (damage <= 0) {
-        return;
-    }
+        if (damage <= 0) {
+            return;
+        }
 
-    Health -= damage;
+        Health -= damage;
 
-    if (Health < 0) {
-        Health = 0;
-    }
+        if (Health < 0) {
+            Health = 0;
+        }
     }
         public void Heal(int amount) {
         if (amount <= 0) {
@@ -35,5 +35,14 @@ public class Hero
         }
 
         Experience += amount;
+    }
+    public bool IsAlive() {
+        return Health > 0;
+    }
+    public string GetInfo() {
+    return $">>> {Name} <<<\n" +
+           $"Здоровье: {Health}\n" +
+           $"Уровень: {Level}\n" +
+           $"Опыт: {Experience}";
     }
 }

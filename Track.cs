@@ -9,4 +9,11 @@ public class Track {
         Year = year;
         TracksCount = tracksCount;
     }
+    public void AddTracks(int n) {
+        if (n <= 0) {
+            return;
+        }
+        TracksCount += n;
+    }
+
 }
