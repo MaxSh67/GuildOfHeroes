@@ -2,7 +2,7 @@ public class Track {
     public string Artist;
     public string Album;
     public int Year;
-    public int TracksCount;
+    public int TracksCount { get; private set; }
     public Track(string artist, string album, int year, int tracksCount) {
         Artist = artist;
         Album = album;
