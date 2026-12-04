@@ -4,7 +4,7 @@ public class Quest {
     public int MinHealth { get; private set; }
     public int Reward { get; private set; }
     public Hero? AssignedHero { get; private set; }
-    public bool IsCompleted { get; private set; }
+    public QuestStatus Status { get; private set; }
 
     public Quest(int id, string title, int minHealth, int reward) {
         Id = id;
@@ -26,16 +26,13 @@ public class Quest {
         }
 
         AssignedHero = null;
-        IsCompleted = false;
+        Status = QuestStatus.Open;
     }
     public bool TryAssign(Hero hero) {
-        if (IsCompleted) {
+        if (Status != QuestStatus.Open) {
             return false;
         }
-        if (AssignedHero != null) {
-            return false;
-        }
-         if (!hero.IsAlive()) {
+        if (!hero.IsAlive()) {
             return false;
         }
         if (hero.Health < MinHealth) {
@@ -43,10 +40,11 @@ public class Quest {
         }
 
         AssignedHero = hero;
+        Status = QuestStatus.Assigned;
         return true;
     }
     public bool TryComplete() {
-        if (IsCompleted) {
+        if (Status != QuestStatus.Assigned) {
             return false;
         }
 
@@ -65,18 +63,38 @@ public class Quest {
         }
 
         hero.GainExperience(Reward);
-        IsCompleted = true;
+        Status = QuestStatus.Completed;
         return true;
     }
+    public string GetStatusText() {
+        switch (Status) {
+            case QuestStatus.Open:
+                return "открыто";
+            case QuestStatus.Assigned:
+                return "назначено";
+            case QuestStatus.Completed:
+                return "выполнено";
+            case QuestStatus.Cancelled:
+                return "отменено";
+            default:
+                return "неизвестно";
+        }
+    }
+
     public string GetInfo() {
-        string t = "не назначен";
+        string heroText = "не назначен";
         if (AssignedHero != null) {
-            t = AssignedHero.Name;
+            heroText = AssignedHero.Name;
         }
-        string dt = "нет";
-        if (IsCompleted) {
-            dt = "да";
+
+        return $"№{Id} «{Title}»: {GetStatusText()}, исполнитель {heroText}";
+    }
+    public bool TryCancel() {
+        if (Status != QuestStatus.Open && Status != QuestStatus.Assigned) {
+            return false;
         }
-        return $"№{Id} «{Title}»: исполнитель {t}, выполнено: {dt}";
+
+        Status = QuestStatus.Cancelled;
+        return true;
     }
 }
